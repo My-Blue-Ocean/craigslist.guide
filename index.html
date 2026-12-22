@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craigslist: Zero to Hero | Buy, Sell and Find Local Help Safely</title>
+<meta name="description" content="A friendly, step-by-step guide for beginners on Craigslist: browse your city, buy and sell, spot scams, meet and pay safely, post ads and know the fees, and use jobs, housing and services wisely.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Craigslist: Zero to Hero">
+<meta property="og:description" content="Buy, sell and find local help safely on Craigslist, one simple level at a time.">
+<meta name="theme-color" content="#2f6f6a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f6a'/%3E%3Cpath d='M18 40l10-18 8 12 5-7 7 13z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee8; --text:#1f2328; --muted:#5a6270;
+  --border:#e2dfd6; --brand:#2f6f6a; --brand-2:#c9792b; --brand-soft:#e3f0ee;
+  --tip:#2f6f6a; --tip-bg:#e6f2f0; --warn:#9a4d0b; --warn-bg:#fbefe1; --check:#3d5a99; --check-bg:#e9eef9;
+  --code-bg:#1e2430; --code-text:#e6e9ef; --c-tag:#7fc8f8; --c-attr:#f5c26b; --c-str:#a8e0a0; --c-com:#8a94a6; --c-cmd:#f39ab8;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --header-h:64px;
+}
+[data-theme="dark"]{
+  --bg:#14171c; --surface:#1b1f26; --surface-2:#232832; --text:#e7e9ee; --muted:#a3abb8;
+  --border:#2e3440; --brand:#6cc3b9; --brand-2:#f0a95c; --brand-soft:#1f3532;
+  --tip:#7fd3c8; --tip-bg:#1b2f2d; --warn:#f3b36f; --warn-bg:#352718; --check:#9db7f5; --check-bg:#1e2740;
+  --code-bg:#0f1218; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-underline-offset:3px}
+a:hover{color:var(--brand-2)}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;height:var(--header-h);display:flex;align-items:center;gap:12px;padding:0 20px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;font-size:1.05rem}
+.brand svg{flex:none}
+.top .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem;cursor:pointer}
+.icon-btn:hover{border-color:var(--brand)}
+#menuBtn{display:none}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 20px}
+nav.toc{position:sticky;top:calc(var(--header-h) + 20px);align-self:start;max-height:calc(100vh - var(--header-h) - 40px);overflow:auto;padding:8px 4px 24px 0}
+.toc h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 12px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.95rem;line-height:1.35}
+.toc a:hover{background:var(--surface-2);color:var(--text)}
+.toc a.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.toc .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.toc a.done .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+.toc .overall{margin:16px 12px 0;font-size:.85rem;color:var(--muted)}
+.meter{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.meter span{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+
+main{min-width:0;padding-bottom:80px}
+
+/* Hero */
+.hero{margin:32px 0 8px;padding:48px 40px;border-radius:24px;background:
+  radial-gradient(1200px 300px at 100% 0,color-mix(in srgb,var(--brand-2) 22%,transparent),transparent 60%),
+  linear-gradient(135deg,var(--brand-soft),var(--surface));border:1px solid var(--border);box-shadow:var(--shadow);display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.hero .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.1;margin:.3em 0 .4em;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 1.2em;max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{color:#fff;filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand);margin-left:8px}
+.hero > svg{width:100%;height:auto}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.path li{font-size:.8rem;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+
+/* Sections */
+section.level{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:36px 40px;margin:28px 0;box-shadow:var(--shadow)}
+.level-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;padding:0 10px;border-radius:16px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:1.15rem}
+.level-head h2{margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:-.01em}
+.level-head .sub{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.level-head > div{flex:1;min-width:220px}
+.goal{margin:20px 0;padding:14px 18px;border-radius:12px;background:var(--surface-2);font-size:.98rem}
+.goal strong{color:var(--brand)}
+h3{font-size:1.2rem;margin:1.6em 0 .4em}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps > li{counter-increment:s;position:relative;padding:0 0 14px 46px}
+ol.steps > li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+ol.steps > li::after{content:"";position:absolute;left:14px;top:36px;bottom:4px;width:2px;background:var(--border)}
+ol.steps > li:last-child::after{display:none}
+kbd,.ui{font-family:var(--font);font-size:.85em;padding:1px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);white-space:nowrap}
+.ui{font-weight:600}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:2px 6px;border-radius:6px}
+dfn{font-style:normal;font-weight:600;border-bottom:2px dotted var(--brand-2)}
+
+/* Callouts */
+.callout{display:flex;gap:14px;margin:18px 0;padding:14px 18px;border-radius:12px;border-left:4px solid;font-size:.97rem}
+.callout svg{flex:none;margin-top:4px}
+.callout p{margin:0}
+.callout .t{font-weight:700;display:block}
+.tip{background:var(--tip-bg);border-color:var(--tip)} .tip .t,.tip svg{color:var(--tip)}
+.warn{background:var(--warn-bg);border-color:var(--warn)} .warn .t,.warn svg{color:var(--warn)}
+.check{background:var(--check-bg);border-color:var(--check)} .check .t,.check svg{color:var(--check)}
+
+/* Code */
+.code{position:relative;margin:16px 0;border-radius:12px;background:var(--code-bg);overflow:hidden}
+.code .bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;font:600 .75rem var(--font);letter-spacing:.06em;text-transform:uppercase;color:#9aa4b5;border-bottom:1px solid rgba(255,255,255,.07)}
+.copy{border:1px solid rgba(255,255,255,.15);background:transparent;color:#d5dbe5;border-radius:8px;padding:4px 10px;font:600 .78rem var(--font);cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.08)}
+.code pre{margin:0;padding:16px;overflow:auto}
+.code code{background:none;padding:0;color:var(--code-text);font-size:.85rem;line-height:1.65}
+.tok-tag{color:var(--c-tag)} .tok-attr{color:var(--c-attr)} .tok-str{color:var(--c-str)} .tok-com{color:var(--c-com);font-style:italic} .tok-cmd{color:var(--c-cmd);font-weight:600}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+/* Quiz + complete */
+.quiz{margin-top:28px;padding:20px 22px;border-radius:12px;border:1px dashed var(--border)}
+.quiz h3{margin-top:0}
+.quiz details{margin:10px 0;padding:10px 14px;border-radius:10px;background:var(--surface-2)}
+.quiz summary{cursor:pointer;font-weight:600}
+.quiz details p{margin:8px 0 0;color:var(--muted)}
+.mistake{margin-top:20px}
+.complete{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.complete input{width:22px;height:22px;accent-color:var(--brand);cursor:pointer}
+.complete label{font-weight:600;cursor:pointer}
+.complete .done-msg{color:var(--brand);font-size:.9rem;display:none}
+.complete input:checked ~ .done-msg{display:inline}
+
+/* Glossary + cheat */
+dl.gloss{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:0;margin:0}
+dl.gloss dt{font-weight:700;padding:10px 12px 10px 0;border-bottom:1px solid var(--border)}
+dl.gloss dd{margin:0;padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.cheat div{padding:16px;border-radius:12px;background:var(--surface-2)}
+.cheat h4{margin:0 0 6px;font-size:1rem;color:var(--brand)}
+.cheat ul{margin:0;padding-left:18px;font-size:.93rem}
+footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* Responsive */
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:0}
+  #menuBtn{display:inline-flex}
+  nav.toc{position:fixed;top:var(--header-h);left:0;bottom:0;width:min(320px,85vw);max-height:none;background:var(--surface);border-right:1px solid var(--border);
+    padding:16px 10px 40px;transform:translateX(-105%);transition:transform .25s;z-index:45;box-shadow:var(--shadow)}
+  nav.toc.open{transform:none}
+  .scrim{position:fixed;inset:var(--header-h) 0 0 0;background:rgba(0,0,0,.35);z-index:44;display:none}
+  .scrim.show{display:block}
+  .hero{grid-template-columns:1fr;padding:32px 24px}
+  .hero > svg{max-width:340px;margin:0 auto}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  section.level{padding:24px 18px}
+  .brand .long{display:none}
+  .btn.ghost{margin:10px 0 0}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dt{border-bottom:none;padding-bottom:0}
+  ol.steps > li{padding-left:40px}
+}
+@media print{
+  header.top,nav.toc,.copy,.to-top,.complete,.scrim,.btn{display:none!important}
+  .layout{display:block;padding:0}
+  body{background:#fff;color:#000;font-size:12pt}
+  section.level,.hero{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;background:#fff}
+  .quiz details{display:block} .quiz details > *{display:block}
+  .code{background:#f4f4f4} .code code{color:#000} .code .bar{color:#333}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+
+<header class="top">
+  <button class="icon-btn" id="menuBtn" aria-label="Open table of contents" aria-expanded="false" aria-controls="toc">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="#top">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--brand)"/><path d="M18 40l10-18 8 12 5-7 7 13z" fill="#fff"/></svg>
+    <span>Craigslist <span class="long">· Zero to Hero</span></span>
+  </a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" aria-label="Switch to dark mode">
+    <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <span id="themeLabel">Dark</span>
+  </button>
+  <div class="progress" id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<div class="layout" id="top">
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <h2>Your path</h2>
+    <ol id="tocList">
+      <li><a href="#level-0"><span class="dot">0</span>What is Craigslist?</a></li>
+      <li><a href="#level-1"><span class="dot">1</span>Find and browse</a></li>
+      <li><a href="#level-2"><span class="dot">2</span>Buy something</a></li>
+      <li><a href="#level-3"><span class="dot">3</span>Spot the scams</a></li>
+      <li><a href="#level-4"><span class="dot">4</span>Meet and pay safely</a></li>
+      <li><a href="#level-5"><span class="dot">5</span>Sell something</a></li>
+      <li><a href="#level-6"><span class="dot">6</span>Jobs and housing</a></li>
+      <li><a href="#level-7"><span class="dot">7</span>Hero level</a></li>
+      <li><a href="#troubleshooting"><span class="dot">?</span>Troubleshooting</a></li>
+      <li><a href="#cheat-sheet"><span class="dot">★</span>Cheat sheet</a></li>
+      <li><a href="#glossary"><span class="dot">A</span>Glossary</a></li>
+    </ol>
+    <div class="overall">
+      <span id="overallText">0 of 8 levels complete</span>
+      <div class="meter"><span id="overallMeter"></span></div>
+    </div>
+  </nav>
+
+  <main id="content">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">A beginner's guide · Made-up example details · No experience needed</div>
+        <h1>Buy, sell and find local help safely on Craigslist</h1>
+        <p><strong>Craigslist</strong> (<code>craigslist.org</code>) is a plain, old-school website of local classified ads. People post things for sale, free stuff, jobs, rooms and apartments, services and community events in their own city. Most posts are free. It's simple and useful, but it has scammers, so safety is a big part of this guide. The example is a made-up person, <strong>"Morgan Hayes,"</strong> who sells a recliner, buys a lawn mower and looks for part-time work. Each level has a clear goal, simple steps, a checkpoint and a quick quiz. For a similar site inside Facebook, see the <a href="https://my-blue-ocean.github.io/facebook-marketplace.guide/" target="_blank" rel="noopener">Facebook Marketplace guide</a>.</p>
+        <a class="btn" href="#level-0">Start at Level 0
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="btn ghost" href="#cheat-sheet">Jump to cheat sheet</a>
+        <ul class="path" aria-label="Levels in this guide">
+          <li>Basics</li><li>Browse</li><li>Buy</li><li>Scams</li><li>Meet safely</li><li>Sell</li><li>Jobs and housing</li><li>Hero</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 320 240" role="img" aria-label="Illustration of a bulletin board with pinned ads">
+        <rect x="30" y="30" width="260" height="180" rx="12" fill="var(--brand-soft)" stroke="var(--border)" stroke-width="2"/>
+        <g fill="var(--surface)" stroke="var(--border)" stroke-width="1.5">
+          <rect x="50" y="50" width="70" height="60" rx="4"/><rect x="135" y="45" width="60" height="75" rx="4"/><rect x="210" y="55" width="62" height="55" rx="4"/>
+          <rect x="55" y="125" width="80" height="65" rx="4"/><rect x="150" y="135" width="55" height="55" rx="4"/><rect x="218" y="125" width="55" height="65" rx="4"/>
+        </g>
+        <g fill="var(--brand)"><circle cx="85" cy="50" r="5"/><circle cx="165" cy="45" r="5"/><circle cx="241" cy="55" r="5"/><circle cx="95" cy="125" r="5"/><circle cx="177" cy="135" r="5"/><circle cx="245" cy="125" r="5"/></g>
+        <g fill="var(--brand-2)"><rect x="60" y="66" width="50" height="6" rx="3"/><rect x="145" y="62" width="40" height="6" rx="3"/><rect x="220" y="70" width="42" height="6" rx="3"/><rect x="65" y="142" width="60" height="6" rx="3"/><rect x="160" y="152" width="35" height="6" rx="3"/><rect x="228" y="142" width="35" height="6" rx="3"/></g>
+      </svg>
+    </div>
+
+    <!-- LEVEL 0 -->
+    <section class="level" id="level-0" aria-labelledby="h-l0">
+      <div class="level-head"><span class="badge">L0</span><div><h2 id="h-l0">What is Craigslist?</h2><p class="sub">The big picture, in plain English. About 5 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Know Craigslist's main sections and how it's different from Marketplace.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Section</th><th>What you find there</th></tr></thead>
+        <tbody>
+          <tr><td><strong>for sale</strong></td><td>Used and new items: furniture, tools, cars, and a "free" category</td></tr>
+          <tr><td><strong>housing</strong></td><td>Apartments, rooms, sublets, homes for sale</td></tr>
+          <tr><td><strong>jobs</strong></td><td>Full-time, part-time and gig work</td></tr>
+          <tr><td><strong>services</strong></td><td>Local help: movers, repairs, lessons, cleaning</td></tr>
+          <tr><td><strong>community</strong></td><td>Events, classes, volunteers, lost and found</td></tr>
+          <tr><td><strong>gigs</strong></td><td>Short, one-time jobs</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Craigslist or Facebook Marketplace?</h3>
+      <ul>
+        <li><strong>Craigslist:</strong> no account needed to browse or post, no profiles, and email or phone contact. Also has jobs, housing and services.</li>
+        <li><strong>Marketplace:</strong> tied to your Facebook profile, chat in Messenger, ratings, and sometimes shipping.</li>
+        <li>Neither one is involved in your payment for a local deal, so you protect yourself.</li>
+      </ul>
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You can name four Craigslist sections and one way it's different from Marketplace.</p></div>
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Do you need an account to browse Craigslist?</summary><p>No.</p></details>
+        <details><summary>2. Which section has apartments and rooms?</summary><p>housing.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-0" data-level="0"><label for="done-0">Mark Level 0 complete</label><span class="done-msg">Nice work! 🎉</span></div>
+    </section>
+
+    <!-- LEVEL 1 -->
+    <section class="level" id="level-1" aria-labelledby="h-l1">
+      <div class="level-head"><span class="badge">L1</span><div><h2 id="h-l1">Find your city and browse</h2><p class="sub">Search like a pro. About 10 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Open your local Craigslist, search, and use filters.</p>
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Go to <a href="https://www.craigslist.org" target="_blank" rel="noopener">craigslist.org</a>. It usually picks your nearest city. If not, choose your city from the list on the right. Each city has its own address, like <code>springfield.craigslist.org</code>.</li>
+        <li>Click a category (for example <span class="ui">for sale</span> → <span class="ui">farm &amp; garden</span>), or type in the search box: <code>lawn mower</code>.</li>
+        <li>Use the filters: <strong>price</strong> range, <strong>miles from ZIP</strong>, <strong>has image</strong>, <strong>posted today</strong>, and <strong>owner</strong> vs <strong>dealer</strong>.</li>
+        <li>Switch views (list, gallery, map) to see photos or where items are.</li>
+        <li>Make a free account (optional) to save favorites and searches, or use the Craigslist app.</li>
+      </ol>
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Saved search alerts</span>With an account, save a search like "lawn mower under $150" and get an alert when new posts match.</p></div>
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A list of items near your ZIP code, filtered by price and showing photos.</p></div>
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Name two useful filters.</summary><p>Any two of: price, miles from ZIP, has image, posted today, owner or dealer.</p></details>
+        <details><summary>2. What can a free account do?</summary><p>Save favorites and searches, and manage your posts.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-1" data-level="1"><label for="done-1">Mark Level 1 complete</label><span class="done-msg">Found it! 🔍</span></div>
+    </section>
+
+    <!-- LEVEL 2 -->
+    <section class="level" id="level-2" aria-labelledby="h-l2">
+      <div class="level-head"><span class="badge">L2</span><div><h2 id="h-l2">Buy something</h2><p class="sub">Check the ad and contact the seller. About 15 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Judge a listing and send a clear, safe first message.</p>
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li><strong>Read the whole ad.</strong> Real photos? Clear details? A fair price compared with similar ads?</li>
+        <li>Click <span class="ui">reply</span>. Craigslist shows ways to contact: often a private relay email address (it hides both people's real emails), and sometimes a phone number.</li>
+        <li>Send a short message. Morgan writes: <code>Hi, is the lawn mower still available? Does it start easily? I could see it Saturday at 10 AM at the hardware store parking lot on Main St.</code></li>
+        <li>Ask questions before you go: age, condition, does it work, any problems.</li>
+        <li>Agree on a price, place and time before you meet.</li>
+      </ol>
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Use a separate email</span>Your replies show the email you send from. Many people use a separate free email just for Craigslist.</p></div>
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A friendly message sent to a seller, with questions and a suggested public meeting place.</p></div>
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What does the relay email do?</summary><p>It hides both people's real email addresses.</p></details>
+        <details><summary>2. What should you agree on before meeting?</summary><p>Price, place and time.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-2" data-level="2"><label for="done-2">Mark Level 2 complete</label><span class="done-msg">Smart buyer! 🛒</span></div>
+    </section>
+
+    <!-- LEVEL 3 -->
+    <section class="level" id="level-3" aria-labelledby="h-l3">
+      <div class="level-head"><span class="badge">L3</span><div><h2 id="h-l3">Spot the scams</h2><p class="sub">The most important level. About 20 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Recognize common Craigslist scams and walk away.</p>
+      <p>Craigslist's own advice comes down to this: <strong>deal locally, face to face</strong>. Most scams start when someone can't or won't meet in person.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Red flag</th><th>What's really going on</th></tr></thead>
+        <tbody>
+          <tr><td><strong>"I'm out of town. I'll ship it after you pay."</strong></td><td>There's no item. You pay and get nothing.</td></tr>
+          <tr><td><strong>Buyer sends a check for more than the price and asks for change back</strong></td><td>The check is fake. It bounces days later, and you lose the change and the item.</td></tr>
+          <tr><td><strong>Asks for gift cards, wire transfer or crypto</strong></td><td>Money you can't get back.</td></tr>
+          <tr><td><strong>"Send me the code I just texted you to prove you're real"</strong></td><td>They're using your number to set up an account (often a phone or Google Voice number) for scams. Never share a code.</td></tr>
+          <tr><td><strong>Email "from Craigslist" saying your payment is protected</strong></td><td>Craigslist doesn't take part in deals or offer purchase protection. It's fake.</td></tr>
+          <tr><td><strong>Rental you can't see, owner "overseas," wants deposit now</strong></td><td>The home may not be for rent, or not theirs. Never rent sight unseen.</td></tr>
+          <tr><td><strong>Job that pays a lot for little work, sends a check, or charges a fee</strong></td><td>A fake job. Real employers don't charge you to work or send checks to forward.</td></tr>
+          <tr><td><strong>Price way too low and pressure to hurry</strong></td><td>Bait to rush you past your good sense.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">The golden rule</span>If you can't see it, touch it and meet the person, don't pay. If it feels wrong, stop and walk away.</p></div>
+      <h3>If you see or fall for a scam</h3>
+      <ol class="steps">
+        <li>Stop replying. Don't send money or codes.</li>
+        <li>Click <span class="ui">flag</span> (the ⚑ or "prohibited" link) on the ad to report it.</li>
+        <li>If you lost money, call your bank right away and report it at <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener">reportfraud.ftc.gov</a>. You can also report internet fraud at <a href="https://www.ic3.gov" target="_blank" rel="noopener">ic3.gov</a>.</li>
+      </ol>
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You can name five red flags without looking.</p></div>
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. A buyer sends a check for $500 extra and asks you to send it back. What is it?</summary><p>A fake check scam.</p></details>
+        <details><summary>2. Does Craigslist offer purchase protection?</summary><p>No. Any email saying so is fake.</p></details>
+        <details><summary>3. Should you rent an apartment you haven't seen?</summary><p>No. See it in person and meet the landlord first.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-3" data-level="3"><label for="done-3">Mark Level 3 complete</label><span class="done-msg">Scam spotter! 🕵️</span></div>
+    </section>
+
+    <!-- LEVEL 4 -->
+    <section class="level" id="level-4" aria-labelledby="h-l4">
+      <div class="level-head"><span class="badge">L4</span><div><h2 id="h-l4">Meet and pay safely</h2><p class="sub">Local deals done right. About 15 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Plan a safe meeting and a safe payment.</p>
+      <h3>Safe meeting steps</h3>
+      <ol class="steps">
+        <li><strong>Meet in public, in daylight:</strong> a busy store parking lot, a bank lobby, or a police station "safe exchange zone."</li>
+        <li><strong>Bring a friend</strong>, and tell someone where you're going and when you'll be back.</li>
+        <li><strong>Keep your home address private</strong>. For big items picked up at home, have someone with you and keep the item in the garage or by the door.</li>
+        <li><strong>Check the item</strong> before paying: start the mower, sit in the chair, look for damage.</li>
+        <li><strong>Trust your gut.</strong> If the person or place feels wrong, leave.</li>
+      </ol>
+      <h3>Paying</h3>
+      <ul>
+        <li><strong>Cash</strong> in person is simplest. Sellers: check large bills.</li>
+        <li><strong>Payment apps</strong> are fast but usually can't be reversed with strangers. Pay only when the item is in your hands.</li>
+        <li><strong>Never accept checks</strong> or money orders from strangers, and never pay ahead for something you haven't seen.</li>
+        <li>For big sales like a car, meet at your bank so cash can be checked and deposited.</li>
+      </ul>
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A plan: public place, daylight, a friend who knows, and pay or hand over only with item and cash in hand.</p></div>
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Name a safe meeting place.</summary><p>A busy store parking lot, a bank lobby, or a police safe exchange zone.</p></details>
+        <details><summary>2. A buyer wants to pay by check. What do you say?</summary><p>No thanks, cash only, in person.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-4" data-level="4"><label for="done-4">Mark Level 4 complete</label><span class="done-msg">Safe and sound! 🛡️</span></div>
+    </section>
+
+    <!-- LEVEL 5 -->
+    <section class="level" id="level-5" aria-labelledby="h-l5">
+      <div class="level-head"><span class="badge">L5</span><div><h2 id="h-l5">Sell something</h2><p class="sub">Post an ad that works. About 20 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Post a clear, honest ad, confirm it, and know the fees.</p>
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>On your city's page, click <span class="ui">create a posting</span> (or <span class="ui">post</span> in the app).</li>
+        <li>Choose the type (<strong>for sale by owner</strong>) and the best category (for example, furniture).</li>
+        <li><strong>Title:</strong> what it is and key details. Morgan writes: <code>Brown leather recliner, works great</code>.</li>
+        <li><strong>Price</strong> and <strong>ZIP code</strong> (shows a general area, not your address).</li>
+        <li><strong>Description:</strong> size, age, condition, flaws, and pickup details. Example: <code>About 5 years old. Reclines smoothly. Small scuff on left arm (see photo). Cash only, pickup Saturday mornings.</code></li>
+        <li><strong>Contact:</strong> choose the relay email (recommended) and decide whether to show a phone number. Leave "show my phone" off if you prefer privacy.</li>
+        <li>Add <strong>4–6 photos</strong> in good light, including any damage.</li>
+        <li>Review and publish. Without an account, Craigslist emails you a link to confirm and later edit or delete the post. Keep that email.</li>
+      </ol>
+      <h3>Fees, in plain words</h3>
+      <ul>
+        <li>Most <strong>for sale by owner</strong> posts are <strong>free</strong>.</li>
+        <li>At the time of writing, Craigslist charges a small fee in some categories, such as <strong>$5</strong> for cars, trucks, motorcycles and RVs by owner in the US, and fees for job posts, some housing and services posts in some cities.</li>
+        <li>Craigslist shows any fee on the category page before you post. Check <a href="https://www.craigslist.org/about/help/posting_fees" target="_blank" rel="noopener">craigslist's posting fees page</a> for today's prices.</li>
+      </ul>
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Use AI to help</span>Ask Gemini or Claude: <code>Write a short, honest Craigslist ad for a 5-year-old brown leather recliner that works well but has a small scuff. Simple words. Cash only, pickup Saturdays.</code> Check every detail is true.</p></div>
+      <div class="callout warn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Not allowed</span>Craigslist bans many items, such as weapons, drugs, alcohol, recalled products and stolen goods. Read the <a href="https://www.craigslist.org/about/prohibited" target="_blank" rel="noopener">prohibited list</a> before posting anything unusual.</p></div>
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>Your ad live on Craigslist, and the confirmation email saved so you can edit or delete it.</p></div>
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Why keep the confirmation email?</summary><p>It has the link to edit or delete your post.</p></details>
+        <details><summary>2. Are most for-sale-by-owner posts free?</summary><p>Yes. Some categories, like cars, have a small fee.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-5" data-level="5"><label for="done-5">Mark Level 5 complete</label><span class="done-msg">Posted! 🏷️</span></div>
+    </section>
+
+    <!-- LEVEL 6 -->
+    <section class="level" id="level-6" aria-labelledby="h-l6">
+      <div class="level-head"><span class="badge">L6</span><div><h2 id="h-l6">Jobs, housing, services and free stuff</h2><p class="sub">More than buying and selling. About 20 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Use the other sections wisely and safely.</p>
+      <h3>Jobs and gigs</h3>
+      <ol class="steps">
+        <li>Open <span class="ui">jobs</span> or <span class="ui">gigs</span>, pick a category, and filter by part-time or remote.</li>
+        <li>Reply with a short, polite note and a simple résumé. Morgan writes: <code>Hello, I'm interested in the part-time front desk job. I'm friendly, on time and good with computers. My résumé is attached.</code></li>
+        <li>Look up the company online before you go. Interview in a public office, not a home or car.</li>
+        <li><strong>Never</strong> pay to apply, buy equipment up front, or cash a check and send money back.</li>
+      </ol>
+      <h3>Housing</h3>
+      <ul>
+        <li>Visit in person and meet the landlord or manager. Check that they own or manage the place (county property records or the management company's website).</li>
+        <li>Never pay a deposit before you've seen the home and signed a lease.</li>
+      </ul>
+      <h3>Services and free stuff</h3>
+      <ul>
+        <li><strong>services:</strong> ask for references, check reviews and licenses, get a written price, and don't pay everything up front.</li>
+        <li><strong>for sale → free:</strong> great for furniture and moving boxes. Same meet-up safety rules apply.</li>
+        <li><strong>community:</strong> local events, classes and volunteer chances.</li>
+      </ul>
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>One job, room or service saved, and the checks you'll do before going.</p></div>
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. A job asks you to pay a "training fee." What is it?</summary><p>A scam. Real jobs don't charge you to work.</p></details>
+        <details><summary>2. When can you pay a rental deposit?</summary><p>Only after seeing the home in person and signing a lease with the real owner or manager.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-6" data-level="6"><label for="done-6">Mark Level 6 complete</label><span class="done-msg">Explorer! 🧭</span></div>
+    </section>
+
+    <!-- LEVEL 7 -->
+    <section class="level" id="level-7" aria-labelledby="h-l7">
+      <div class="level-head"><span class="badge">L7</span><div><h2 id="h-l7">Hero level: manage posts and stay private</h2><p class="sub">Use Craigslist well for years. About 15 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Manage your ads, protect your privacy, and help keep Craigslist clean.</p>
+      <h3>Manage your ads</h3>
+      <ul>
+        <li>Make a free <strong>account</strong> to see all your posts in one place, edit them, renew them, or delete them.</li>
+        <li>Posts expire after a set time (it depends on the category). Renew an unsold item instead of posting it again and again.</li>
+        <li><strong>Delete</strong> the post as soon as the item sells, so people stop contacting you.</li>
+      </ul>
+      <h3>Stay private</h3>
+      <ul>
+        <li>Use the relay email and a separate email address.</li>
+        <li>Don't put your home address, full name or personal phone in the ad.</li>
+        <li>Remove location info from photos, and don't show house numbers or mail.</li>
+      </ul>
+      <h3>Help others</h3>
+      <ul>
+        <li>Flag scam or prohibited ads.</li>
+        <li>Teach friends and family the red flags, especially the fake-check and code scams.</li>
+      </ul>
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A free account with your post listed, the post deleted once sold, and no private details in any ad.</p></div>
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What should you do once an item sells?</summary><p>Delete the post.</p></details>
+        <details><summary>2. Name one way to keep your privacy in an ad.</summary><p>Any of: use the relay email, use a separate email, leave out your address and phone, hide house numbers in photos.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-7" data-level="7"><label for="done-7">Mark Level 7 complete</label><span class="done-msg">You're a Craigslist hero! 🦸</span></div>
+    </section>
+
+    <!-- TROUBLESHOOTING -->
+    <section class="level" id="troubleshooting" aria-labelledby="h-tr">
+      <div class="level-head"><span class="badge">?</span><div><h2 id="h-tr">Troubleshooting</h2><p class="sub">Common problems and how to fix them.</p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td><strong>My post isn't showing</strong></td><td>Not confirmed yet, or it's still processing</td><td>Click the link in the confirmation email, and wait up to about 15 minutes.</td></tr>
+          <tr><td><strong>My post disappeared</strong></td><td>Flagged by users, broke a rule, or expired</td><td>Read the rules, fix the ad, and post again or renew.</td></tr>
+          <tr><td><strong>I lost the email to edit my post</strong></td><td>No account</td><td>Search your inbox for "craigslist," or make an account with the same email.</td></tr>
+          <tr><td><strong>Lots of strange replies</strong></td><td>Scammers answering ads</td><td>Ignore anyone who won't meet locally. Never share codes.</td></tr>
+          <tr><td><strong>I think I was scammed</strong></td><td>Paid ahead or took a check</td><td>Call your bank now, then report at reportfraud.ftc.gov.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- CHEAT SHEET -->
+    <section class="level" id="cheat-sheet" aria-labelledby="h-cs">
+      <div class="level-head"><span class="badge">★</span><div><h2 id="h-cs">Cheat sheet</h2><p class="sub">Everything on one screen. Print this section for your desk.</p></div></div>
+      <div class="cheat">
+        <div><h4>Buying</h4><ul><li>Pick your city</li><li>Search + filters</li><li>Reply via relay email</li><li>Pay with item in hand</li></ul></div>
+        <div><h4>Selling</h4><ul><li>create a posting</li><li>Honest title, 4–6 photos</li><li>Keep the confirm email</li><li>Delete when sold</li></ul></div>
+        <div><h4>Meet-ups</h4><ul><li>Public place, daylight</li><li>Bring a friend</li><li>Cash only</li><li>Trust your gut</li></ul></div>
+        <div><h4>Never</h4><ul><li>Accept checks from strangers</li><li>Pay ahead or wire money</li><li>Share text codes</li><li>Rent sight unseen</li></ul></div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section class="level" id="glossary" aria-labelledby="h-gl">
+      <div class="level-head"><span class="badge">A–Z</span><div><h2 id="h-gl">Glossary</h2><p class="sub">Every term in this guide, in plain English.</p></div></div>
+      <dl class="gloss">
+        <dt>By owner</dt><dd>Sold by a regular person, not a business.</dd>
+        <dt>Classified ad</dt><dd>A short local ad for something for sale, wanted or offered.</dd>
+        <dt>Confirmation email</dt><dd>The email with the link to publish, edit or delete your post.</dd>
+        <dt>Dealer</dt><dd>A business selling items.</dd>
+        <dt>Fake check scam</dt><dd>A trick where someone "overpays" with a bad check and asks for change back.</dd>
+        <dt>Flag</dt><dd>Reporting an ad as a scam or against the rules.</dd>
+        <dt>Gig</dt><dd>A short, one-time job.</dd>
+        <dt>Relay email</dt><dd>A Craigslist email address that hides your real one.</dd>
+        <dt>Renew</dt><dd>Bring an older post back to the top of the list.</dd>
+        <dt>Safe exchange zone</dt><dd>A public spot, often at a police station, set aside for trades.</dd>
+        <dt>Sight unseen</dt><dd>Without seeing it in person first.</dd>
+      </dl>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p>Craigslist: Zero to Hero · A beginner's guide (not made by or affiliated with craigslist). "Morgan Hayes" is a made-up example. Fees, rules and features change and vary by city, so check <a href="https://www.craigslist.org/about/help/posting_fees" target="_blank" rel="noopener">craigslist's posting fees</a> and <a href="https://www.craigslist.org/about/scams" target="_blank" rel="noopener">scam advice</a> pages.</p>
+</footer>
+
+<button class="icon-btn to-top" id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  var root = document.documentElement;
+
+  /* Theme */
+  var themeBtn = document.getElementById("themeBtn");
+  var themeLabel = document.getElementById("themeLabel");
+  var themeIcon = document.getElementById("themeIcon");
+  var MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  function applyTheme(t){
+    root.setAttribute("data-theme", t);
+    var dark = t === "dark";
+    themeLabel.textContent = dark ? "Light" : "Dark";
+    themeIcon.innerHTML = dark ? SUN : MOON;
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  var saved = store.get("ghp-theme");
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+  themeBtn.addEventListener("click", function(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next); store.set("ghp-theme", next);
+  });
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var toc = document.getElementById("toc");
+  var scrim = document.getElementById("scrim");
+  function setMenu(open){
+    toc.classList.toggle("open", open);
+    scrim.classList.toggle("show", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close table of contents" : "Open table of contents");
+  }
+  menuBtn.addEventListener("click", function(){ setMenu(!toc.classList.contains("open")); });
+  scrim.addEventListener("click", function(){ setMenu(false); });
+  toc.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && toc.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+
+  /* Reading progress + back to top */
+  var bar = document.getElementById("progress");
+  var toTop = document.getElementById("toTop");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    bar.style.width = pct + "%";
+    bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+    toTop.classList.toggle("show", window.scrollY > 800);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+  toTop.addEventListener("click", function(){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    document.querySelector(".brand").focus();
+  });
+
+  /* Scrollspy */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function spy(){
+    var y = window.scrollY + 140, current = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) current = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
+    links.forEach(function(a, i){
+      a.classList.toggle("active", i === current);
+      if (i === current) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+
+  /* Level completion */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".complete input"));
+  var KEY = "craigslist-complete";
+  var done = {};
+  try { done = JSON.parse(store.get(KEY) || "{}") || {}; } catch(e){ done = {}; }
+  function refresh(){
+    var count = 0;
+    boxes.forEach(function(b){
+      var lvl = b.getAttribute("data-level");
+      b.checked = !!done[lvl];
+      if (b.checked) count++;
+      var link = document.querySelector('#tocList a[href="#level-' + lvl + '"]');
+      if (link) {
+        link.classList.toggle("done", b.checked);
+        link.querySelector(".dot").textContent = b.checked ? "✓" : lvl;
+      }
+    });
+    document.getElementById("overallText").textContent = count + " of " + boxes.length + " levels complete";
+    document.getElementById("overallMeter").style.width = (count / boxes.length * 100) + "%";
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){
+      done[b.getAttribute("data-level")] = b.checked;
+      store.set(KEY, JSON.stringify(done));
+      refresh();
+    });
+  });
+  refresh();
+
+  /* Syntax coloring (works on already-escaped text) */
+  function highlight(code){
+    var lang = code.getAttribute("data-lang");
+    var src = code.innerHTML, out = src;
+    if (lang === "html") {
+      out = src.replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;[!?\/]?[\w:-]+)|("[^"\n]*")|(\s)([\w:-]+)(?==)/g, function(m, com, tag, str, sp, attr){
+        if (com) return '<span class="tok-com">' + com + '</span>';
+        if (tag) return '<span class="tok-tag">' + tag + '</span>';
+        if (str) return '<span class="tok-str">' + str + '</span>';
+        if (attr) return sp + '<span class="tok-attr">' + attr + '</span>';
+        return m;
+      }).replace(/(\??\/?&gt;)/g, '<span class="tok-tag">$1</span>');
+    } else if (lang === "css") {
+      out = src.replace(/(\/\*[\s\S]*?\*\/)|([\w-]+)(?=\s*:)|(#[0-9a-fA-F]{3,6})/g, function(m, com, prop, hex){
+        if (com) return '<span class="tok-com">' + com + '</span>';
+        if (prop) return '<span class="tok-attr">' + prop + '</span>';
+        if (hex) return '<span class="tok-str">' + hex + '</span>';
+        return m;
+      });
+    } else if (lang === "shell") {
+      out = src.split("\n").map(function(line){
+        if (/^\s*#/.test(line)) return '<span class="tok-com">' + line + '</span>';
+        return line.replace(/^(\s*)(git|cd|dig)\b/, '$1<span class="tok-cmd">$2</span>')
+                   .replace(/("[^"]*")/g, '<span class="tok-str">$1</span>');
+      }).join("\n");
+    } else if (lang === "yaml") {
+      out = src.replace(/^([\w-]+)(:)/gm, '<span class="tok-attr">$1</span>$2');
+    }
+    code.innerHTML = out;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("pre code[data-lang]"), highlight);
+
+  /* Copy buttons */
+  Array.prototype.forEach.call(document.querySelectorAll(".copy"), function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.closest(".code").querySelector("code").textContent;
+      function ok(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy"; }, 1600); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch(e){ btn.textContent = "Press Ctrl+C"; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+      else fallback();
+    });
+  });
+})();
+</script>
+</body>
+</html>
